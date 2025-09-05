@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h4 class="mb-3">Login</h4>
+      <form method="post">
+        <div class="mb-3"><label class="form-label">Username</label><input class="form-control" name="username" required></div>
+        <div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password" required></div>
+        <button class="btn btn-primary btn-rounded">Login</button>
+        <p class="text-muted mt-3 small">Admin: <code>admin / wahab1233</code> | Staff: <code>staff / staff123</code></p>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3 p-md-4">
+  <h5 class="mb-3">{{ 'New Record' if mode=='new' else ('Edit #'+rid|string) }}</h5>
+  <form method="post" class="row g-3">
+    <div class="col-md-3"><label class="form-label">Item *</label><input class="form-control" name="item" value="{{ form.item or '' }}" required></div>
+    <div class="col-md-3"><label class="form-label">Worker *</label><input class="form-control" name="worker" value="{{ form.worker or '' }}" required></div>
+    <div class="col-md-2"><label class="form-label">Worker Rate *</label><input class="form-control" type="number" step="0.01" name="worker_rate" id="wr" value="{{ form.worker_rate or '' }}" required></div>
+    <div class="col-md-2"><label class="form-label">Advance</label><input class="form-control" type="number" step="0.01" name="advance" value="{{ form.advance or '0' }}"></div>
+    <div class="col-md-2"><label class="form-label">Quantity *</label><input class="form-control" type="number" name="quantity" id="qty" value="{{ form.quantity or '' }}" required></div>
+    <div class="col-md-2"><label class="form-label">Total (auto)</label><input class="form-control" id="total" readonly></div>
+    <div class="col-md-2"><label class="form-label">Rate</label><input class="form-control" type="number" step="0.01" name="rate" value="{{ form.rate or '' }}"></div>
+    <div class="col-md-2"><label class="form-label">Size</label><input class="form-control" name="size" value="{{ form.size or '' }}"></div>
+    <div class="col-md-3"><label class="form-label">Issue Date</label><input class="form-control" type="date" name="issue_date" value="{{ form.issue_date or '' }}"></div>
+    <div class="col-md-3"><label class="form-label">Return Date</label><input class="form-control" type="date" name="return_date" value="{{ form.return_date or '' }}"></div>
+    <div class="col-md-2"><label class="form-label">Colour</label><input class="form-control" name="colour" value="{{ form.colour or '' }}"></div>
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-primary btn-rounded" type="submit">{{ 'Save' if mode=='new' else 'Update' }}</button>
+      <a class="btn btn-outline-secondary btn-rounded" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  
+    
+    
+</form>
+</div>
+<script>
+function recalc(){
+  const wr = parseFloat(document.getElementById('wr').value);
+  const q = parseFloat(document.getElementById('qty').value);
+  document.getElementById('total').value = (isNaN(wr)||isNaN(q)) ? '' : (wr*q).toFixed(2);
+}
+document.getElementById('wr').addEventListener('input', recalc);
+document.getElementById('qty').addEventListener('input', recalc);
+recalc();
+</script>
+{% endblock %}

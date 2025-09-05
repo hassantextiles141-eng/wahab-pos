@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <h5 class="mb-3">Manage Workers</h5>
+  <form method="post" class="row g-2 mb-3">
+    <div class="col-md-8">
+      <input type="text" class="form-control" name="name" placeholder="Worker name" required>
+    </div>
+    <div class="col-md-4 d-grid">
+      <button class="btn btn-primary">Add Worker</button>
+    </div>
+  </form>
+  <table class="table table-bordered">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for w in workers %}
+      <tr>
+        <td>{{ w.id }}</td>
+        <td>{{ w.name }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_worker', worker_id=w.id) }}" style="display:inline-block;">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete worker?');">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

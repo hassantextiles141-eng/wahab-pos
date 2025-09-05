@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Worker Slip</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; width: 80mm; margin: 0 auto; }
+        .header { text-align: center; }
+        .header img { max-width: 60px; margin-bottom: 4px; }
+        .header h2 { margin: 2px 0; font-size: 16px; }
+        .header p { margin: 0; font-size: 12px; }
+        .worker { text-align: center; margin: 8px 0; font-weight: bold; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 5px; }
+        table th, table td { text-align: left; padding: 2px 0; font-size: 12px; }
+        table th { border-bottom: 1px dashed #000; font-weight: bold; }
+        table td:last-child { text-align: right; }
+        .line { border-top:1px dashed #000; margin:6px 0; }
+        .total { margin-top: 6px; text-align: right; font-size: 13px; font-weight: bold; }
+        .footer { text-align: center; margin-top: 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        <h2>Wahab Textile</h2>
+        <p>225/2 UP Moor Sector 11J</p>
+        <p>Contact: 03472259122</p>
+    </div>
+
+    <div class="worker">
+        Worker: {{ worker }}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty × Rate</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in rows %}
+            <tr>
+                <td>{{ r['item'] }}</td>
+                <td>{{ r['quantity'] }} × {{ r['worker_rate'] }}</td>
+                <td>{{ r['total'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if advance %}
+    
+    {% endif %}
+    
+<div class="total">Grand Total: {{ total_amt }}</div>
+    <div class="total">Advance: {{ total_adv }}</div>
+    <div class="tatal">---------------------------------------------------------------------------</div>
+    <div class="total">Net Amount: {{ net_amt }}</div>
+     <div class="tatal">---------------------------------------------------------------------------</div>
+    <div class="footer">
+
+    
+        **Thank You for Visiting!**<br>
+        {{ now }}
+    </div>
+</body>
+</html>
+    

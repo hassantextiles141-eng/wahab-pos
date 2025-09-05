@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3 p-md-4">
+  <h5 class="mb-3">Item Report (Grouped by Worker)</h5>
+  <form class="row g-2 align-items-end" method="get">
+    <div class="col-md-4"><label class="form-label">Worker</label><input class="form-control" name="worker" value="{{ request.args.get('worker', '') }}"></div>
+    <div class="col-md-4"><label class="form-label">Item (optional)</label><input class="form-control" name="item" value="{{ item }}"></div>
+    <div class="col-md-3"><label class="form-label">From</label><input type="date" class="form-control" name="date_from" value="{{ date_from }}"></div>
+    <div class="col-md-3"><label class="form-label">To</label><input type="date" class="form-control" name="date_to" value="{{ date_to }}"></div>
+    <div class="col-md-2 d-grid"><button class="btn btn-primary btn-rounded">Apply</button></div>
+  </form>
+</div>
+{% for worker, data in grouped.items() %}
+<div class="card mt-3">
+  <div class="p-3 d-flex justify-content-between">
+      <div></div>
+    <div><b>Worker:</b> {{ worker }}</div>
+      <div><a class="btn btn-sm btn-outline-primary" target="_blank" href="{{ url_for('print_worker', worker=worker, date_from=date_from, date_to=date_to, item=item) }}">🖨️ Print</a></div>
+    <div class="text-end"><span class="badge text-bg-primary">Qty: {{ data.qty }} | Amount: {{ '%.2f'|format(data.total) }}</span></div>
+  </div>
+  <div class="table-responsive p-2 p-md-3">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+        <tr><th>Item</th><th>Size</th><th>Issue</th><th>Return</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Advance</th></tr>
+      </thead>
+      <tbody>
+        {% for r in data.rows %}
+        <tr>
+          <td>{{ r.item }}</td>
+          <td>{{ r.size }}</td>
+          <td>{{ r.issue_date }}</td>
+          <td>{{ r.return_date }}</td>
+          <td>{{ r.quantity }}</td>
+          <td>{{ '%.2f'|format(r.worker_rate) }}</td>
+          <td class="fw-semibold">{{ '%.2f'|format(r.total) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="text-muted">No data found</div>
+{% endfor %}
+{% endblock %}
